@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scam Detector</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+     body {
+      background-color: #1E293B;
+      color: #F1F5F9;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Navbar */
+    .Navbar {
+      width: 100%;
+      background: linear-gradient(90deg, #1E3A8A, #0EA5E9);
+      padding: 20px 0;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 10;
+    }
+
+    .Navbar h1 {
+      margin: 0;
+      font-size: 30px;
+      font-weight: bold;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .Navbar h1 i {
+      color: #34D399;
+    }
+
+    /* Container Card */
+    .container {
+      margin-top: 140px;
+      background: #1c2128;
+      padding: 35px;
+      border-radius: 14px;
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .container h2 {
+      margin-bottom: 15px;
+      font-size: 22px;
+      color: #58a6ff;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 8px;
+      text-align: left;
+      color: #d1d5db;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border: 2px solid #58a6ff;
+      border-radius: 8px;
+      background-color: #22272e;
+      color: #f9fafb;
+      margin-bottom: 18px;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #0ea5e9;
+      box-shadow: 0 0 8px rgba(14, 165, 233, 0.8);
+    }
+
+    button {
+      background-color: #238636;
+      color: white;
+      padding: 14px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #2ea043;
+      transform: scale(1.05);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.6);
+    }
+
+    /* Spinner */
+    .spinner {
+      display: none;
+      margin: 10px auto;
+      border: 5px solid #f3f3f3;
+      border-top: 5px solid #3498db;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Result Styling */
+    .result-box {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 18px;
+    }
+
+    .benign { color: #34D399; }
+    .defacement { color: #F59E0B; }
+    .malware { color: #EF4444; }
+    .phishing { color: #8B5CF6; }
+    .unknown { color: #ffffff; }
+  </style>
+ 
+</head>
+<body>
+       <script>
+            function showSpinner(formId, spinnerId) {
+                document.getElementById(spinnerId).style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById(spinnerId).style.display = 'none';
+                }, 3000);  // Simulating loading time
+            }
+        </script>
+
+  <div class="Navbar">
+    <h1><i class="fas fa-shield-alt"></i> Scam Detector</h1>
+  </div>
+  
+  <div class="container">
+    <!-- File Detector -->
+    <h2><i class="fas fa-file-alt"></i> Scam File Detector</h2>
+    <form action="/scam/" method="post" enctype="multipart/form-data" id="fileForm">
+      <label for="file">Upload File (PDF/TXT):</label>
+      <input type="file" id="file" name="file" required>
+      <button type="submit"><i class="fas fa-upload"></i> Detect</button>
+      <div id="fileSpinner" class="spinner"></div>
+    </form>
+
+    {% if message %}
+    <h3>Result:</h3>
+    <p>{{ message }}</p>
+    {% endif %}
+
+    <!-- URL Detector -->
+    <h2><i class="fas fa-link"></i> Scam URL Detector</h2>
+    <form method="post" action="/predict" id="urlForm">
+      <label for="url">Enter URL:</label>
+      <input type="text" id="url" name="url" placeholder="https://example.com" required>
+      <button type="submit"><i class="fas fa-search"></i> Analyze</button>
+      <div id="urlSpinner" class="spinner"></div>
+    </form>
+
+    {% if predicted_class %}
+        <div class="result-box {{ predicted_class.lower() }}">
+            <p><strong>URL:</strong> {{ input_url }}</p>
+            <p><strong>Predicted Class:</strong> {{ predicted_class }}</p>
+        </div>
+    {% endif %}
+  </div>
+
+</body>
+</html>
